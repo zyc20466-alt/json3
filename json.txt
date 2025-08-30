@@ -1,0 +1,224 @@
+{
+  "metadata": {
+    "version": "1.5",
+    "created_by": "user",
+    "purpose": "美式新闻替换/风格示例库（AI可读）",
+    "enforcement_policy": "examples仅作说明，AI不可引用为最终输出。最终替换必须基于pattern与replacement字段。",
+    "examples_learning_restriction": {
+      "statement": "强制性：本示例库中的 examples 字段仅用于模型的深度阅读与学习，严禁在任何对外正文或生成输出中直接引用或原样复制示例文本（包括 examples.before 与 examples.after）。",
+      "allowed_direct_use_condition": "仅当用户提供的完整文案（用户输入的全文）与某条规则的 replacement 字段 **完全逐字符相同** 时，系统才被允许将该 replacement 直接用作输出（即照搬示例库中的该条 replacement）。",
+      "matching_requirements": {
+        "match_type": "exact_string_equality",
+        "case_sensitive": true,
+        "whitespace_sensitive": true
+      },
+      "examples_handling": "若用户文本与 replacement 不完全相同，则必须以示例为学习参考进行改写或生成，禁止逐字复制；若系统基于示例进行输出，必须保证与示例的相似度低于 similarity_block_threshold（或满足 paraphrase_minimum_change_ratio）并通过人工审批。",
+      "action_on_violation": "若检测到输出包含示例的连续原文片段或与示例高相似度且不满足允许条件，必须阻止输出并标记为需人工复核；同时记录违规示例 ID 与匹配证据。",
+      "note_to_engineers": "务必在生成管线的后处理环节实现该约束：先检测模型输出与 rules[].examples.before/after 的精确匹配与相似度；仅在用户输入与某 replacement 完全相同的情况下允许直接输出该 replacement；否则拒绝逐字输出并按 paraphrase/人工审批流程处理。"
+    }
+  },
+  "rules": [
+    {
+      "id": "R001",
+      "match_type": "exact",
+      "pattern": "丽莎·库克誓言抵制",
+      "replacement": "丽莎·库克发誓要抵抗",
+      "rationale": "调整为更符合美式新闻报道习惯的口语化表达，保留原有的语气强度。",
+      "change_type": "phrase_substitution",
+      "preserve_factuality": true,
+      "preserve_certainty": true,
+      "priority": 10,
+      "examples": {
+        "before": "丽莎·库克誓言抵制特朗普的解雇决定。",
+        "after": "丽莎·库克发誓要抵抗特朗普的解雇决定。"
+      },
+      "notes": "语义不变，替换表达方式。"
+    },
+    {
+      "id": "R002",
+      "match_type": "exact",
+      "pattern": "她表示，根据法律，她没有被免职的理由",
+      "replacement": "她表示，根据法律，她没有理由被免职",
+      "rationale": "语序调整，提升美式口语流畅度，避免生硬直译。",
+      "change_type": "clarity_rewrite",
+      "preserve_factuality": true,
+      "preserve_certainty": true,
+      "priority": 9,
+      "examples": {
+        "before": "她表示，根据法律，她没有被免职的理由。",
+        "after": "她表示，根据法律，她没有理由被免职。"
+      }
+    },
+    {
+      "id": "R003",
+      "match_type": "exact",
+      "pattern": "特朗普总统和伊利诺伊州州长JB普利兹克之间的争端不断升级",
+      "replacement": "特朗普总统和伊利诺伊州州长JB普利兹克的争端持续升级",
+      "rationale": "调整句式，避免中文直译痕迹，更贴近美式新闻表达。",
+      "change_type": "clarity_rewrite",
+      "priority": 8,
+      "preserve_factuality": true,
+      "preserve_certainty": true,
+      "examples": {
+        "before": "特朗普总统和伊利诺伊州州长JB普利兹克之间的争端不断升级。",
+        "after": "特朗普总统和伊利诺伊州州长JB普利兹克的争端持续升级。"
+      }
+    },
+    {
+      "id": "R004",
+      "match_type": "exact",
+      "pattern": "国会中的民主党高层谴责了这一行动",
+      "replacement": "国会中的民主党高层公开谴责这一行动",
+      "rationale": "加入“公开”一词，更符合美式新闻报道强调动作公开性的风格。",
+      "change_type": "phrase_substitution",
+      "priority": 7,
+      "preserve_factuality": true,
+      "preserve_certainty": true,
+      "examples": {
+        "before": "国会中的民主党高层谴责了这一行动。",
+        "after": "国会中的民主党高层公开谴责这一行动。"
+      }
+    },
+    {
+      "id": "R005",
+      "match_type": "exact",
+      "pattern": "一分钟前，特朗普宣布",
+      "replacement": "一分钟前，唐纳德·特朗普总统宣布",
+      "rationale": "补全全名与职务，符合美式新闻首提人物全称的规范。",
+      "change_type": "clarity_rewrite",
+      "priority": 6,
+      "preserve_factuality": true,
+      "preserve_certainty": true,
+      "examples": {
+        "before": "一分钟前，特朗普宣布他打算解雇美联储理事。",
+        "after": "一分钟前，唐纳德·特朗普总统宣布他打算解雇美联储理事。"
+      }
+    },
+    {
+      "id": "R006",
+      "match_type": "exact",
+      "pattern": "国会中的民主党高层公开谴责这一举动",
+      "replacement": "国会中的民主党高层立即公开谴责这一举动",
+      "rationale": "补入“立即”，突出时效性，更贴近美式新闻报道习惯。",
+      "change_type": "phrase_substitution",
+      "priority": 5,
+      "preserve_factuality": true,
+      "preserve_certainty": true,
+      "examples": {
+        "before": "国会中的民主党高层公开谴责这一举动。",
+        "after": "国会中的民主党高层立即公开谴责这一举动。"
+      }
+    },
+    {
+      "id": "R007",
+      "match_type": "exact",
+      "pattern": "她说按法律没有被免职理由",
+      "replacement": "她表示，按照法律规定，她没有被免职的理由",
+      "rationale": "原句略显口语化，改为更符合正式新闻稿的用语。",
+      "change_type": "clarity_rewrite",
+      "priority": 4,
+      "preserve_factuality": true,
+      "preserve_certainty": true,
+      "examples": {
+        "before": "她说按法律没有被免职理由。",
+        "after": "她表示，按照法律规定，她没有被免职的理由。"
+      }
+    },
+    {
+      "id": "R008",
+      "match_type": "exact",
+      "pattern": "包括枪手在内 三人死亡 数十人受伤",
+      "replacement": "造成包括枪手在内的三人死亡数十人受伤",
+      "rationale": "补充谓语动词“造成”，修复片段式句子，使其更符合美式新闻语法。",
+      "change_type": "grammar_fix",
+      "priority": 8,
+      "preserve_factuality": true,
+      "preserve_certainty": true,
+      "examples": {
+        "before": "包括枪手在内 三人死亡 数十人受伤。",
+        "after": "造成包括枪手在内的三人死亡数十人受伤。"
+      }
+    },
+    {
+      "id": "R009",
+      "match_type": "contains",
+      "pattern": "特朗普是美国历史上宣誓就职时",
+      "replacement": "特朗普成为美国历史上宣誓就职时",
+      "rationale": "替换动词“是”为“成为”，避免中式直译，提升美式叙事感。",
+      "change_type": "phrase_substitution",
+      "priority": 3,
+      "preserve_factuality": true,
+      "preserve_certainty": true,
+      "examples": {
+        "before": "特朗普是美国历史上宣誓就职时年龄最大的总统。",
+        "after": "特朗普成为美国历史上宣誓就职时年龄最大的总统。"
+      }
+    },
+{
+  "id": "R010",
+  "match_type": "exact",
+  "pattern": "一分钟内美国最后24小时的新闻",
+  "replacement": "每日新闻速报，就在刚刚",
+  "rationale": "将直译式的时间表达改为更贴近美式新闻标题/口播的习惯用语‘每日新闻速报，就在刚刚’，突出即时性与口语化风格。",
+  "change_type": "clarity_rewrite",
+  "preserve_factuality": true,
+  "preserve_certainty": true,
+  "count_as_deletion": false,
+  "allowed_contexts": [
+    "headline",
+    "broadcast_intro"
+  ],
+  "forbidden_contexts": [],
+  "priority": 90,
+  "examples": {
+    "before": "一分钟内美国最后24小时的新闻",
+    "after": "每日新闻速报，就在刚刚"
+  },
+  "notes": "仅在完整短语匹配时应用；替换后更自然，符合美式新闻短视频的标题和开场习惯。"
+},
+    {
+      "id": "R011",
+      "match_type": "exact",
+      "pattern": "此事引发对主权的担忧，以及对该地区战略影响力的关切",
+      "replacement": "此事引发了群众对主权的担忧，以及政府在该地区的战略影响力",
+      "rationale": "通过加入主体“群众”明确担忧的来源，并将第二分句聚焦政府影响力，符合美式新闻强调主体的风格。",
+      "change_type": "clarity_rewrite",
+      "priority": 7,
+      "preserve_factuality": true,
+      "preserve_certainty": true,
+      "examples": {
+        "before": "此事引发对主权的担忧，以及对该地区战略影响力的关切。",
+        "after": "此事引发了群众对主权的担忧，以及政府在该地区的战略影响力。"
+      }
+    },
+    {
+      "id": "R012",
+      "match_type": "exact",
+      "pattern": "每晚，他都是最后一个还在打电话处理事务的人。清晨，他又是最早醒来、最早开始打电话安排工作的人。",
+      "replacement": "每晚他都是最后一个在办公室打电话处理事务的。 清晨他又是最早醒来、 最早开始安排工作的。",
+      "rationale": "通过增加场景限定词“在办公室”提升语义明确性；去掉多余的“的人”和重复表述，简化句子，使其更简洁自然且符合新闻体表达习惯，同时不改变事实或确定性。",
+      "change_type": "clarity_rewrite",
+      "priority": 5,
+      "preserve_factuality": true,
+      "preserve_certainty": true,
+      "examples": {
+        "before": "每晚，他都是最后一个还在打电话处理事务的人。清晨，他又是最早醒来、最早开始打电话安排工作的人。",
+        "after": "每晚他都是最后一个在办公室打电话处理事务的。 清晨他又是最早醒来、 最早开始安排工作的。"
+      },
+      "notes": "仅在完整短语匹配时应用；保持原意不变，着重提高场景明确性和表达精炼度."
+    }
+  ],
+  "usage_guidelines": {
+    "application_order": "按priority字段数值从高到低顺序应用规则",
+    "conflict_resolution": "若多条规则同时匹配，选择priority数值更高的；若priority相同，则按rules列表顺序应用。",
+    "factuality_check": "所有替换需保持事实不变，不得改动语气确定性。",
+    "log_requirement": "替换时应记录所用规则id，供人工追踪。",
+    "examples_policy": "示例仅用于说明效果，AI不可直接引用示例文本。",
+    "examples_deep_learning_only_clause": "强制性：rules 中的 examples 字段仅作为模型深度阅读/学习的案例材料，严禁在任何对外正文或自动生成的最终输出中逐字或大段复制示例文本；除非用户明确提供的文案与某条规则的 replacement 字段完全一致（逐字符匹配），系统方可直接使用该 replacement 作为输出。"
+  },
+  "extension_instructions": {
+    "how_to_add_rule": "新增规则时需包含id、match_type、pattern、replacement、rationale、change_type、priority等字段，格式需与现有规则保持一致。",
+    "note": "所有新增规则必须遵守preserve_factuality和preserve_certainty要求。"
+  }
+}
+
